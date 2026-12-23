@@ -23,8 +23,16 @@ mozfr/
     ├── mozfr.css             # all the overrides
     ├── en/stylesheet.css     # import prosilver's language stylesheet
     ├── fr/stylesheet.css     #   (the "online" badge image)
+    ├── plupload.css          # import prosilver's (attachment uploader)
+    ├── print.css             # import prosilver's (print view)
+    ├── bidi.css              # import prosilver's (right-to-left languages)
+    ├── tweaks.css            # import prosilver's (old Internet Explorer)
+    ├── images/no_avatar.gif  # copy of prosilver's (avatar placeholder)
     └── fonts/                # Inter and Zilla Slab (SIL OFL 1.1)
 ```
+
+phpBB doesn't look up these files in the parent style: templates link them from
+the active style's own `theme/` folder, so the style has to provide them.
 
 ## Install
 
