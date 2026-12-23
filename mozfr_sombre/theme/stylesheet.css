@@ -1,0 +1,11 @@
+/*  MozFR sombre style sheet
+    --------------------------------------------------------------
+    The MozFR style, always dark: prosilver, then the MozFR overrides,
+    then the dark mode whatever the system setting.
+    Bump the ?v= values after editing.
+    --------------------------------------------------------------
+*/
+
+@import url("../../prosilver/theme/stylesheet.css?v=3.3.20");
+@import url("../../mozfr/theme/mozfr.css?v=1.2.0");
+@import url("../../mozfr/theme/dark.css?v=1.2.0");

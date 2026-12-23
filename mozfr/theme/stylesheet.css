@@ -1,9 +1,11 @@
 /*  MozFR style sheet
     --------------------------------------------------------------
-    Loads prosilver unchanged, then the MozFR overrides.
-    Bump the ?v= of mozfr.css (or purge the cache in the ACP) after editing it.
+    Loads prosilver unchanged, then the MozFR overrides, then the dark
+    mode when the visitor's system or browser is set to dark.
+    Bump the ?v= values (or purge the cache in the ACP) after editing.
     --------------------------------------------------------------
 */
 
 @import url("../../prosilver/theme/stylesheet.css?v=3.3.20");
-@import url("mozfr.css?v=1.1.1");
+@import url("mozfr.css?v=1.2.0");
+@import url("dark.css?v=1.2.0") (prefers-color-scheme: dark);
