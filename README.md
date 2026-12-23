@@ -3,6 +3,8 @@
 A phpBB 3.3 child style of prosilver that gives forums.mozfr.org the look of
 www.mozfr.org: Inter and Zilla Slab fonts, the mozfr palette, white cards, pill
 buttons, the "mozfr" name badge and the dark footer with the rainbow border.
+Like www.mozfr.org, it switches between light and dark automatically, following
+the visitor's system or browser setting.
 
 It changes no phpBB file. Templates, images and JavaScript all come from
 prosilver; the style only adds one stylesheet (`theme/mozfr.css`) on top of
@@ -55,5 +57,11 @@ against the new prosilver.
   will be missing.
 - Extensions that ship CSS for prosilver (`ext/*/styles/prosilver/`) still
   apply: phpBB looks up extension styles through the parent style too.
-- There is no dark mode. www.mozfr.org has one, but prosilver hardcodes a few
-  hundred colours, so a dark version means overriding most of `colours.css`.
+- Dark mode: the palette is a set of CSS variables at the top of `mozfr.css`,
+  with their dark values in the `prefers-color-scheme: dark` section at the end,
+  which also overrides the prosilver colours that don't come from the palette.
+  New colour rules should use the variables so that they work in both modes.
+- Group colours (usernames) and `[color=]` text in posts are written into the
+  page by phpBB, so the CSS cannot adapt them to dark mode. Pick group colours
+  that read on both backgrounds, for example `E8333F` (red), `2E9E2E` (green)
+  and `C77700` (orange).
