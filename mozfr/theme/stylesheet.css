@@ -1,0 +1,9 @@
+/*  MozFR style sheet
+    --------------------------------------------------------------
+    Loads prosilver unchanged, then the MozFR overrides.
+    Bump the ?v= of mozfr.css (or purge the cache in the ACP) after editing it.
+    --------------------------------------------------------------
+*/
+
+@import url("../../prosilver/theme/stylesheet.css?v=3.3.20");
+@import url("mozfr.css?v=1.0.0");

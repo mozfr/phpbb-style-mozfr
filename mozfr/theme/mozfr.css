@@ -1,0 +1,892 @@
+/*  MozFR overrides for prosilver
+    --------------------------------------------------------------
+    Restyles prosilver to match www.mozfr.org: Inter and Zilla Slab,
+    the mozfr palette, white cards, pill buttons, the "mozfr" badge
+    and the dark footer with the rainbow border.
+    Markup is prosilver's, untouched: everything here is CSS.
+    --------------------------------------------------------------
+*/
+
+/* Fonts (SIL Open Font License, see fonts/README.md)
+---------------------------------------- */
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("fonts/Inter-Regular.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 600 700;
+	font-display: swap;
+	src: url("fonts/Inter-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Zilla Slab";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("fonts/ZillaSlab-Regular.woff2") format("woff2");
+}
+
+/* Palette (same values as www.mozfr.org)
+---------------------------------------- */
+:root {
+	--mozfr-bg: #fafaf9;
+	--mozfr-surface: #ffffff;
+	--mozfr-surface-alt: #f6f5f8;
+	--mozfr-text: #1c1b22;
+	--mozfr-muted: #5b5b66;
+	--mozfr-heading: #20123a;
+	--mozfr-accent: #0250bb;
+	--mozfr-accent-soft: #e8f0fe;
+	--mozfr-brand: #6d1f80;
+	--mozfr-border: #e4e4e7;
+	--mozfr-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 8px 24px -8px rgb(32 18 58 / 14%);
+	--mozfr-radius: 12px;
+	--mozfr-footer-bg: #15111f;
+	--mozfr-footer-text: #d9d6e3;
+	--mozfr-gradient: linear-gradient(135deg, #0250bb, #6d1f80);
+	--mozfr-rainbow: linear-gradient(to right, #009de0 20%, #fed500 20% 40%, #8dbb0f 40% 60%, #6d1f80 60% 80%, #e31c2a 80%);
+	--mozfr-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--mozfr-font-title: "Zilla Slab", Inter, Georgia, serif;
+}
+
+/* Typography
+   prosilver sets a font on many selectors: override all of them.
+---------------------------------------- */
+body,
+h3, h4,
+.pagination li.active span,
+.dropdown-extended .header,
+.notification_list p.notifications_title,
+li.header dt, li.header dd,
+.content, .content p,
+dl.faq, p.author, .notice,
+.attachbox dt, dl.file, dl.file dt, dl.thumbnail dd,
+fieldset.polls, fieldset.polls dd div,
+fieldset, input, select, select optgroup option, textarea, .message-box textarea,
+a.button1, input.button1, input.button3, a.button2, input.button2,
+.button,
+a.forumtitle, a.topictitle {
+	font-family: var(--mozfr-font);
+}
+
+h1, h2,
+.postbody h3 {
+	font-family: var(--mozfr-font-title);
+}
+
+html, body {
+	color: var(--mozfr-text);
+	background-color: var(--mozfr-bg);
+}
+
+body {
+	font-size: 11px;
+	padding: 0;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+
+h1 {
+	color: var(--mozfr-heading);
+}
+
+h2 {
+	color: var(--mozfr-heading);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+h2.forum-title,
+h2.topic-title {
+	font-size: 2.4em;
+	line-height: 1.2;
+}
+
+h3 {
+	color: var(--mozfr-heading);
+	border-bottom-color: var(--mozfr-border);
+	letter-spacing: 0.04em;
+}
+
+hr {
+	border-top-color: var(--mozfr-border);
+}
+
+/* Links
+---------------------------------------- */
+a {
+	color: var(--mozfr-accent);
+}
+
+a:hover {
+	color: var(--mozfr-brand);
+}
+
+:focus-visible {
+	outline: 3px solid var(--mozfr-accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.postlink,
+.postlink:visited {
+	color: var(--mozfr-accent);
+	border-bottom-color: color-mix(in srgb, var(--mozfr-accent) 40%, transparent);
+}
+
+.postlink:hover {
+	background-color: var(--mozfr-accent-soft);
+	color: var(--mozfr-accent);
+}
+
+/* Page frame
+---------------------------------------- */
+.wrap {
+	max-width: 1100px;
+	background-color: transparent;
+	border: 0;
+	border-radius: 0;
+	padding: 0 24px;
+}
+
+/* Header: "mozfr" badge, board name, description and search
+---------------------------------------- */
+#page-header {
+	padding-top: 16px;
+}
+
+.headerbar {
+	color: var(--mozfr-text);
+	background: none;
+	border-radius: 0;
+	margin-bottom: 12px;
+	padding: 8px 0 16px;
+}
+
+.headerbar .inner {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+}
+
+.site-description {
+	flex: 1;
+	min-width: 0;
+	float: none;
+	width: auto;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 20px;
+	align-items: center;
+}
+
+.logo {
+	float: none;
+	grid-row: span 2;
+	align-self: start;
+	padding: 10px 0 0;
+}
+
+.logo:hover {
+	text-decoration: none;
+}
+
+/* The mozfr.org name badge, in place of prosilver's image logo */
+.site_logo {
+	width: auto;
+	height: auto;
+	background-image: none;
+	color: #fff;
+	background-color: var(--mozfr-footer-bg);
+	padding: 0 10px;
+	font-family: var(--mozfr-font-title);
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.5;
+	border-radius: 6px 6px 0 0;
+	border-bottom: 4px solid;
+	border-image: var(--mozfr-rainbow) 1;
+	transition: transform 0.15s;
+}
+
+.site_logo::before {
+	content: "moz";
+}
+
+.site_logo::after {
+	content: "fr";
+	font-style: italic;
+	font-weight: 300;
+	color: deepskyblue;
+}
+
+.logo:hover .site_logo {
+	transform: translateY(-2px);
+}
+
+.site-description h1 {
+	font-size: 3em;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	margin-top: 4px;
+	margin-right: 0;
+	color: var(--mozfr-heading);
+	background: linear-gradient(90deg, #ff4f5e, #6d1f80);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	width: fit-content;
+}
+
+.site-description p {
+	color: var(--mozfr-muted);
+	font-size: 1.3em;
+	line-height: 1.5;
+	max-width: 70ch;
+	margin-bottom: 0;
+}
+
+.search-header {
+	float: none;
+	margin-top: 0;
+	margin-left: auto;
+	border-radius: 999px;
+	box-shadow: none;
+}
+
+.search-box .inputbox {
+	border-color: var(--mozfr-border);
+	border-radius: 999px 0 0 999px;
+	padding-left: 10px;
+}
+
+.search-header .inputbox {
+	border: 1px solid var(--mozfr-border);
+	border-right-width: 0;
+	padding: 8px 14px;
+	height: auto;
+	min-width: 200px;
+}
+
+.search-header .button-search,
+.search-header .button-search-end {
+	padding: 7px 10px;
+	height: auto;
+}
+
+.search-header .button-search-end {
+	padding-right: 14px;
+}
+
+/* Cards: navigation bars, forum and topic lists, panels, posts
+---------------------------------------- */
+.navbar,
+.forabg,
+.forumbg,
+.panel,
+.post,
+.cp-main .panel {
+	/* background-color only: .post.online carries the "online" badge as a background image */
+	background-color: var(--mozfr-surface);
+	border: 1px solid var(--mozfr-border);
+	border-radius: var(--mozfr-radius);
+	box-shadow: var(--mozfr-shadow);
+}
+
+.navbar {
+	padding: 6px 16px;
+}
+
+.navbar ul.linklist {
+	padding: 4px 0;
+}
+
+ul.navlinks {
+	border-top-color: var(--mozfr-border);
+}
+
+.navbar .linklist > li > a,
+.navbar .linklist > li.breadcrumbs .crumb > a {
+	color: var(--mozfr-text);
+}
+
+.navbar .linklist > li > a:hover {
+	color: var(--mozfr-accent);
+	text-decoration: none;
+}
+
+.navbar .linklist > li > a:hover span {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.breadcrumbs .crumb {
+	font-weight: 600;
+}
+
+/* Breadcrumb separator */
+.breadcrumbs .crumb:before {
+	color: var(--mozfr-muted);
+}
+
+/* Forum and topic lists */
+.forabg,
+.forumbg {
+	background-image: none;
+	padding: 0;
+	overflow: hidden;
+	margin-bottom: 16px;
+}
+
+ul.forums,
+ul.topics {
+	background: var(--mozfr-surface);
+	filter: none;
+}
+
+.forabg ul.topiclist li.header,
+.forumbg ul.topiclist li.header {
+	background-color: var(--mozfr-footer-bg);
+	border-bottom: 3px solid;
+	border-image: var(--mozfr-rainbow) 1;
+}
+
+li.header dl.row-item dt,
+li.header dl.row-item dd {
+	padding: 10px 0 8px;
+}
+
+li.header dt,
+li.header dd {
+	color: var(--mozfr-footer-text);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+}
+
+li.header dl.row-item dt .list-inner {
+	padding-left: 12px;
+}
+
+.forabg .header a,
+.forumbg .header a,
+th a {
+	color: #fff;
+}
+
+.forabg .header a:hover,
+.forumbg .header a:hover,
+th a:hover {
+	color: deepskyblue;
+	text-decoration: none;
+}
+
+ul.topiclist li {
+	color: var(--mozfr-muted);
+}
+
+li.row {
+	border-top-color: var(--mozfr-border);
+	border-bottom-color: transparent;
+}
+
+ul.topiclist li.row:first-child {
+	border-top-color: transparent;
+}
+
+li.row strong {
+	color: var(--mozfr-text);
+}
+
+ul.topiclist li.bg1,
+ul.topiclist li.bg2 {
+	background-color: var(--mozfr-surface);
+}
+
+li.row:hover {
+	background-color: var(--mozfr-accent-soft);
+}
+
+ul.topiclist dd,
+li.row:hover dd {
+	border-left-color: var(--mozfr-border);
+}
+
+.rtl ul.topiclist dd,
+.rtl li.row:hover dd {
+	border-right-color: var(--mozfr-border);
+	border-left-color: transparent;
+}
+
+a.forumtitle,
+a.topictitle {
+	font-weight: 600;
+	font-size: 1.3em;
+}
+
+/* Sticky topics and announcements: a light tint */
+li.row.sticky,
+li.row.announce,
+li.row.global-announce {
+	background-color: var(--mozfr-surface-alt);
+}
+
+/* Panels and backgrounds */
+.panel {
+	color: var(--mozfr-text);
+	padding: 12px 16px;
+}
+
+.bg1,
+.bg2 {
+	background-color: var(--mozfr-surface);
+}
+
+.bg3 {
+	background-color: var(--mozfr-surface-alt);
+}
+
+table.zebra-list tr:nth-child(odd) td,
+ul.zebra-list li:nth-child(odd) {
+	background-color: var(--mozfr-surface);
+}
+
+table.zebra-list tr:nth-child(even) td,
+ul.zebra-list li:nth-child(even) {
+	background-color: var(--mozfr-surface-alt);
+}
+
+/* Posts
+---------------------------------------- */
+.post {
+	padding: 12px 16px;
+	margin-bottom: 12px;
+}
+
+.post:target {
+	border-color: var(--mozfr-accent);
+	box-shadow: 0 0 0 3px var(--mozfr-accent-soft), var(--mozfr-shadow);
+}
+
+.post:target .content,
+.post:target h3 a,
+.post h3 a.first-unread {
+	color: inherit;
+}
+
+.postbody h3 {
+	font-size: 1.6em;
+	font-weight: 700;
+	letter-spacing: 0;
+}
+
+.postbody h3 a {
+	color: var(--mozfr-heading);
+}
+
+.postbody h3 a:hover {
+	color: var(--mozfr-accent);
+}
+
+.postbody,
+.content {
+	color: var(--mozfr-text);
+}
+
+.content {
+	font-size: 1.4em;
+	line-height: 1.6;
+}
+
+.content p {
+	line-height: inherit;
+}
+
+.postprofile {
+	border-left-color: var(--mozfr-border);
+	color: var(--mozfr-muted);
+}
+
+.rtl .postprofile {
+	border-right-color: var(--mozfr-border);
+}
+
+.postprofile .avatar img {
+	border-radius: 8px;
+}
+
+.signature,
+.notice {
+	border-top-color: var(--mozfr-border);
+}
+
+.content h2,
+.panel h2 {
+	color: var(--mozfr-heading);
+	border-bottom-color: var(--mozfr-border);
+}
+
+.posthilit {
+	background-color: #fff3b0;
+	color: inherit;
+}
+
+/* BBCode: quotes and code
+---------------------------------------- */
+blockquote {
+	background-color: var(--mozfr-surface-alt);
+	border: 0;
+	border-left: 4px solid var(--mozfr-brand);
+	border-radius: 0 8px 8px 0;
+	padding: 8px 14px;
+}
+
+blockquote blockquote {
+	background-color: var(--mozfr-surface);
+}
+
+blockquote cite {
+	color: var(--mozfr-heading);
+	font-weight: 600;
+}
+
+blockquote cite > span,
+blockquote cite > div {
+	color: var(--mozfr-muted);
+	font-weight: 400;
+}
+
+.codebox {
+	background-color: var(--mozfr-surface-alt);
+	border: 1px solid var(--mozfr-border);
+	border-radius: 8px;
+	padding: 8px 12px;
+}
+
+.codebox p {
+	border-bottom-color: var(--mozfr-border);
+}
+
+.codebox code {
+	color: #1f6b1f;
+}
+
+/* Buttons
+---------------------------------------- */
+.button {
+	border: 1px solid var(--mozfr-border);
+	border-radius: 999px;
+	background: var(--mozfr-surface);
+	box-shadow: none;
+	color: var(--mozfr-text);
+	filter: none;
+	font-weight: 600;
+	padding: 4px 12px;
+}
+
+.button:hover,
+.button:focus {
+	border-color: color-mix(in srgb, var(--mozfr-accent) 45%, var(--mozfr-border));
+	background: var(--mozfr-accent-soft);
+	color: var(--mozfr-accent);
+	text-shadow: none;
+}
+
+.button .icon,
+.button-secondary {
+	color: var(--mozfr-muted);
+}
+
+.button:hover .icon,
+.button:focus .icon,
+.button-secondary:hover,
+.button-secondary:focus {
+	color: var(--mozfr-accent);
+}
+
+/* "New topic" and "Post reply": the mozfr.org call-to-action look */
+.action-bar a.button[href*="mode=post"],
+.action-bar a.button[href*="mode=reply"] {
+	color: #fff;
+	background: var(--mozfr-gradient);
+	border-color: transparent;
+	box-shadow: 0 4px 14px -4px rgb(2 80 187 / 55%);
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.action-bar a.button[href*="mode=post"]:hover,
+.action-bar a.button[href*="mode=reply"]:hover {
+	color: #fff;
+	transform: translateY(-1px);
+	box-shadow: 0 8px 20px -6px rgb(109 31 128 / 60%);
+}
+
+.action-bar a.button[href*="mode=post"] .icon,
+.action-bar a.button[href*="mode=reply"] .icon {
+	color: #fff;
+}
+
+.search-box .button-search,
+.search-box .button-search-end {
+	border-color: var(--mozfr-border);
+	border-radius: 0;
+}
+
+.search-box .button-search-end,
+.search-box .button-search:last-child {
+	border-radius: 0 999px 999px 0;
+}
+
+.button-search:hover,
+.button-search-end:hover {
+	border-color: var(--mozfr-border);
+}
+
+/* Form buttons: primary (submit) and secondary */
+a.button1, input.button1, input.button3,
+a.button2, input.button2 {
+	border: 1px solid var(--mozfr-border);
+	border-radius: 999px;
+	background: var(--mozfr-surface);
+	color: var(--mozfr-text);
+	filter: none;
+	font-size: 1.1em;
+	font-weight: 600;
+	padding: 5px 16px;
+}
+
+a.button1, input.button1 {
+	color: #fff;
+	background: var(--mozfr-gradient);
+	border-color: transparent;
+}
+
+a.button1:hover, input.button1:hover,
+a.button2:hover, input.button2:hover, input.button3:hover {
+	border-color: color-mix(in srgb, var(--mozfr-accent) 45%, var(--mozfr-border));
+	background: var(--mozfr-accent-soft);
+	color: var(--mozfr-accent);
+}
+
+a.button1:hover, input.button1:hover {
+	color: #fff;
+	background: var(--mozfr-gradient);
+	border-color: transparent;
+	box-shadow: 0 6px 16px -6px rgb(109 31 128 / 60%);
+}
+
+/* Pagination */
+.pagination li a,
+.pagination li span {
+	border-radius: 999px;
+	border-color: var(--mozfr-border);
+	background: var(--mozfr-surface);
+	color: var(--mozfr-text);
+	filter: none;
+	padding: 3px 8px;
+}
+
+.pagination li a:hover,
+.pagination .dropdown-visible a.dropdown-trigger,
+.nojs .pagination .dropdown-container:hover a.dropdown-trigger {
+	border-color: var(--mozfr-accent);
+	background: var(--mozfr-accent-soft);
+	color: var(--mozfr-accent);
+}
+
+.pagination li.active span {
+	border-color: transparent;
+	background: var(--mozfr-gradient);
+	color: #fff;
+}
+
+/* Forms
+---------------------------------------- */
+fieldset {
+	color: var(--mozfr-text);
+}
+
+.inputbox,
+select,
+textarea {
+	border: 1px solid var(--mozfr-border);
+	border-radius: 8px;
+	background-color: var(--mozfr-surface);
+	color: var(--mozfr-text);
+}
+
+.inputbox {
+	padding: 4px 8px;
+}
+
+.inputbox:hover,
+.inputbox:focus,
+select:hover,
+select:focus,
+textarea:hover,
+textarea:focus {
+	border-color: var(--mozfr-accent);
+}
+
+/* Dropdowns (quick links, notifications, jump to)
+---------------------------------------- */
+.dropdown .dropdown-contents {
+	border-color: var(--mozfr-border);
+	border-radius: 10px;
+	box-shadow: var(--mozfr-shadow);
+}
+
+.dropdown li {
+	border-top-color: var(--mozfr-border);
+}
+
+.dropdown li.separator {
+	border-top-color: var(--mozfr-border);
+}
+
+.dropdown .pointer {
+	border-color: var(--mozfr-border) transparent;
+}
+
+/* User control panel tabs
+---------------------------------------- */
+.tabs .tab > a {
+	border-radius: 8px 8px 0 0;
+	background: var(--mozfr-surface-alt);
+	border-color: var(--mozfr-border);
+	color: var(--mozfr-text);
+}
+
+.tabs .tab > a:hover {
+	background: var(--mozfr-accent-soft);
+	color: var(--mozfr-accent);
+}
+
+.tabs .activetab > a,
+.tabs .activetab > a:hover {
+	background: var(--mozfr-surface);
+	border-color: var(--mozfr-border);
+	color: var(--mozfr-heading);
+}
+
+.panel-container .panel li.row {
+	border-bottom-color: var(--mozfr-border);
+}
+
+.cp-menu .panel {
+	border-radius: var(--mozfr-radius);
+}
+
+/* Side menu: the ids match prosilver's small-screen rules */
+.navigation a,
+.rtl .navigation a,
+#navigation a,
+.rtl #navigation a {
+	border-radius: 8px;
+	background: var(--mozfr-surface);
+	border: 1px solid var(--mozfr-border);
+	color: var(--mozfr-text);
+	filter: none;
+	margin-bottom: 4px;
+}
+
+.navigation a:hover,
+#navigation a:hover,
+.navigation .active-subsection a,
+.navigation .active-subsection a:hover,
+#navigation .active-subsection a,
+#navigation .active-subsection a:hover {
+	background: var(--mozfr-accent-soft);
+	border-color: color-mix(in srgb, var(--mozfr-accent) 45%, var(--mozfr-border));
+	color: var(--mozfr-accent);
+}
+
+.panel-container .panel {
+	background-color: var(--mozfr-surface);
+}
+
+.panel-container h2 {
+	color: var(--mozfr-heading);
+}
+
+/* Footer: full-width dark band with the rainbow border
+---------------------------------------- */
+.page-footer {
+	margin-top: 24px;
+}
+
+.copyright {
+	color: var(--mozfr-footer-text);
+	background: var(--mozfr-footer-bg);
+	border-top: 4px solid;
+	border-image: var(--mozfr-rainbow) 1;
+	/* Bleed out of the centred .wrap to the window edges */
+	margin: 32px calc(50% - 50vw) 0;
+	padding: 24px max(24px, calc((100vw - 1100px) / 2));
+	line-height: 2;
+}
+
+.copyright a,
+.copyright .footer-row {
+	color: var(--mozfr-footer-text);
+}
+
+.copyright a:hover {
+	color: #fff;
+}
+
+/* Small screens (prosilver's responsive.css stays in charge of the layout)
+---------------------------------------- */
+@media (max-width: 700px) {
+	.wrap {
+		padding: 0 8px;
+	}
+
+	.headerbar {
+		padding-bottom: 8px;
+	}
+
+	.headerbar .inner {
+		display: block;
+	}
+
+	/* Badge above the board name; prosilver hides the logo on small screens */
+	.site-description {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.logo {
+		display: block;
+		align-self: center;
+		padding: 0;
+	}
+
+	.site_logo {
+		font-size: 20px;
+	}
+
+	.site-description h1 {
+		font-size: 2.2em;
+		margin: 8px auto 0;
+	}
+
+	.copyright {
+		padding-inline: 16px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site_logo,
+	.action-bar a.button {
+		transition: none;
+	}
+}
