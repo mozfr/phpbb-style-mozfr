@@ -842,6 +842,29 @@ textarea:focus {
 	color: #fff;
 }
 
+/* Extension: Resolved Topics (danieltj/resolvedtopics)
+   Its stylesheet loads after this one: p.post-notice.resolved outranks its
+   .post-notice.resolved.
+---------------------------------------- */
+p.post-notice.resolved {
+	color: #2b5a0b;
+	background-color: #eef6e2;
+	border: 1px solid #cfe3ad;
+	border-left: 4px solid #8dbb0f;
+	border-radius: 0 8px 8px 0;
+	padding: 8px 12px;
+}
+
+p.post-notice.resolved a,
+p.post-notice.resolved a:hover {
+	color: #2b5a0b;
+}
+
+p.post-notice.resolved .icon,
+ul.topiclist .fa-check.icon-blue {
+	color: #5e8a00;
+}
+
 /* Small screens (prosilver's responsive.css stays in charge of the layout)
 ---------------------------------------- */
 @media (max-width: 700px) {
