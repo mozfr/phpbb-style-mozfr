@@ -56,10 +56,9 @@ against the new prosilver.
 
 ## Notes
 
-- The "mozfr" badge is drawn in CSS (as on www.mozfr.org), in place of the
-  `.site_logo` image. This also replaces the logo override that the live forum
-  currently has in `styles/prosilver/theme/colours.css`, which a phpBB
-  update would overwrite.
+- The shared header contains the MozFR logo; prosilver's default `.site_logo`
+  badge is hidden in the forum header. The live forum also has a logo override
+  in `styles/prosilver/theme/colours.css`, which a phpBB update would overwrite.
 - Other board languages than `en` and `fr` need a
   `theme/<lang>/stylesheet.css` like the two provided, or their "online" badge
   will be missing.

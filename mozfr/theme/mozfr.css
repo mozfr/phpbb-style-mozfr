@@ -244,6 +244,16 @@ a:hover {
 	transform: translateY(-2px);
 }
 
+/* The shared header already contains the MozFR logo. Hide prosilver's
+   default header logo and let the board title use the full grid column. */
+#page-header .site-description > #logo {
+	display: none;
+}
+
+#page-header .site-description {
+	grid-template-columns: 1fr;
+}
+
 .site-description h1 {
 	font-size: 3em;
 	line-height: 1.1;
