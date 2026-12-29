@@ -90,6 +90,7 @@
 	color-scheme: light dark;
 	--mozfr-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--mozfr-font-title: "Zilla Slab", Inter, Georgia, serif;
+	--mozfr-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 /* Typography
@@ -141,10 +142,12 @@ h2 {
 
 /* Small text floor: 13px for useful meta and navigation text.
    prosilver uses an 11px base and nested em sizes (linklist 1.1em,
-   action-bar 11px, topiclist dt 1.1em, lastpost 1.1em).
-   Header row labels (li.header dt/dd) keep their own 1em rule. */
+   action-bar 11px, topiclist dt 1.1em, lastpost 1.1em, p.author 1em).
+   Header row labels (li.header dt/dd) keep their own 1em rule.
+   #page-body > p:not([class]) is the class-less "Modérateurs" line. */
 .navbar ul.linklist > li,
 .action-bar,
+p.author,
 ul.topiclist li.row dt,
 dd.lastpost,
 dd.redirect,
@@ -153,7 +156,8 @@ dd.time,
 dd.info,
 p.time,
 .statistics,
-.stat-list {
+.stat-list,
+#page-body > p:not([class]) {
 	font-size: 13px;
 }
 
@@ -690,6 +694,17 @@ blockquote cite > div {
 
 .codebox p {
 	border-bottom-color: var(--mozfr-border);
+}
+
+.codebox code,
+.postbody .content pre,
+.postbody .content code {
+	/* Same monospace stack as www, the blogs and the planet, instead of
+	   prosilver's OS-dependent Monaco. 15px is ~ their 0.9em of 17px;
+	   px avoids nested em multiplication between pre and code. */
+	font-family: var(--mozfr-font-mono);
+	font-size: 15px;
+	line-height: 1.5;
 }
 
 .codebox code {
