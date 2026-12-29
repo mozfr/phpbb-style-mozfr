@@ -139,10 +139,45 @@ h2 {
 	letter-spacing: -0.01em;
 }
 
+/* Small text floor: 13px for useful meta and navigation text.
+   prosilver uses an 11px base and nested em sizes (linklist 1.1em,
+   action-bar 11px, topiclist dt 1.1em, lastpost 1.1em).
+   Header row labels (li.header dt/dd) keep their own 1em rule. */
+.navbar ul.linklist > li,
+.action-bar,
+ul.topiclist li.row dt,
+dd.lastpost,
+dd.redirect,
+dd.moderation,
+dd.time,
+dd.info,
+p.time,
+.statistics,
+.stat-list {
+	font-size: 13px;
+}
+
+/* Inline pagination inside topic rows is only 9px in prosilver */
+.row .pagination li a,
+.row .pagination li span {
+	font-size: 11px;
+}
+
 h2.forum-title,
 h2.topic-title {
 	font-size: 2.4em;
 	line-height: 1.2;
+}
+
+/* Page title links: heading colour like message titles, accent on hover */
+h2.forum-title a,
+h2.topic-title a {
+	color: inherit;
+}
+
+h2.forum-title a:hover,
+h2.topic-title a:hover {
+	color: var(--mozfr-accent);
 }
 
 h3 {
