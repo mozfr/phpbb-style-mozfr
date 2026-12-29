@@ -20,17 +20,41 @@
 @font-face {
 	font-family: "Inter";
 	font-style: normal;
-	font-weight: 600 700;
+	font-weight: 600;
 	font-display: swap;
 	src: url("fonts/Inter-SemiBold.woff2") format("woff2");
 }
 
 @font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("fonts/Inter-Bold.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Inter";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("fonts/Inter-Italic.woff2") format("woff2");
+}
+
+@font-face {
 	font-family: "Zilla Slab";
 	font-style: normal;
-	font-weight: 400 700;
+	font-weight: 400;
 	font-display: swap;
 	src: url("fonts/ZillaSlab-Regular.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Zilla Slab";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("fonts/ZillaSlab-Bold.woff2") format("woff2");
 }
 
 /* Palette (same values as www.mozfr.org)
@@ -270,7 +294,7 @@ a:hover {
 
 .site-description p {
 	color: var(--mozfr-muted);
-	font-size: 1.3em;
+	font-size: 16px;
 	line-height: 1.5;
 	max-width: 70ch;
 	margin-bottom: 0;
@@ -465,7 +489,7 @@ li.row:hover dd {
 a.forumtitle,
 a.topictitle {
 	font-weight: 600;
-	font-size: 1.3em;
+	font-size: 16px;
 }
 
 /* Sticky topics and announcements: a light tint */
@@ -518,8 +542,9 @@ ul.zebra-list li:nth-child(even) {
 	color: inherit;
 }
 
-.postbody h3 {
-	font-size: 1.6em;
+.postbody h3,
+.postbody h3.first {
+	font-size: 20px;
 	font-weight: 700;
 	letter-spacing: 0;
 }
@@ -537,9 +562,25 @@ ul.zebra-list li:nth-child(even) {
 	color: var(--mozfr-text);
 }
 
+/* Text: 16px/1.65 in panels, 17px/1.65 in posts, like www and the blogs.
+	 .postbody .content beats prosilver's more specific 1.3em rule. */
 .content {
-	font-size: 1.4em;
-	line-height: 1.6;
+	font-size: 16px;
+	line-height: 1.65;
+}
+
+.postbody .content {
+	font-size: 17px;
+}
+
+/* Cancel prosilver's nested em sizes inside content (p 1.2em,
+	 blockquote 0.95em, cite 0.9em, faq 1.1-1.2em) so that all text
+	 in a post keeps the same size. */
+.content p,
+.content blockquote,
+.content blockquote cite,
+.content dl.faq {
+	font-size: 1em;
 }
 
 .content p {
@@ -549,6 +590,7 @@ ul.zebra-list li:nth-child(even) {
 .postprofile {
 	border-color: var(--mozfr-border);
 	color: var(--mozfr-muted);
+	font-size: 13px;
 }
 
 .rtl .postprofile {
@@ -562,6 +604,10 @@ ul.zebra-list li:nth-child(even) {
 .signature,
 .notice {
 	border-top-color: var(--mozfr-border);
+}
+
+.signature {
+	font-size: 13px;
 }
 
 .content h2,
@@ -694,7 +740,7 @@ a.button2, input.button2 {
 	background: var(--mozfr-surface);
 	color: var(--mozfr-text);
 	filter: none;
-	font-size: 1.1em;
+	font-size: 13px;
 	font-weight: 600;
 	padding: 5px 16px;
 }
