@@ -880,6 +880,17 @@ textarea:focus {
 	border-top-color: var(--mozfr-border);
 }
 
+/* Unread notifications: prosilver marks them with the bg2 class, which
+   this theme flattens for topic lists (.bg1, .bg2 above). Restore a
+   visible marker here only, without touching the topic list zebra. */
+.notification_list li.bg2 {
+	background-color: var(--mozfr-accent-soft);
+}
+
+.notification_list li.bg2 .notification-title {
+	font-weight: 600;
+}
+
 .dropdown li.separator {
 	border-top-color: var(--mozfr-border);
 }
